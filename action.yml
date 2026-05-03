@@ -1,5 +1,5 @@
 name: 'Repo Health Score'
-description: 'Comprehensive repository health scorecard — documentation, CI/CD maturity, contributor friendliness, dependency freshness, and more. Lighthouse for repos.'
+description: 'Repository health scorecard — docs, CI/CD, community, dependencies, security, and testing.'
 branding:
   icon: 'activity'
   color: 'green'
