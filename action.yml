@@ -1,0 +1,47 @@
+name: 'Repo Health Score'
+description: 'Comprehensive repository health scorecard — documentation, CI/CD maturity, contributor friendliness, dependency freshness, and more. Lighthouse for repos.'
+branding:
+  icon: 'activity'
+  color: 'green'
+
+inputs:
+  github-token:
+    description: 'GitHub token for API access'
+    required: false
+    default: ${{ github.token }}
+  categories:
+    description: 'Comma-separated categories to check: docs,ci,community,dependencies,security,testing'
+    required: false
+    default: 'docs,ci,community,dependencies,security,testing'
+  fail-below:
+    description: 'Fail if overall score is below this threshold (0-100)'
+    required: false
+    default: '0'
+  badge-path:
+    description: 'Path to write a badge JSON file (shields.io endpoint)'
+    required: false
+    default: ''
+  post-comment:
+    description: 'Post score as PR comment'
+    required: false
+    default: 'false'
+
+outputs:
+  overall-score:
+    description: 'Overall health score (0-100)'
+  docs-score:
+    description: 'Documentation score (0-100)'
+  ci-score:
+    description: 'CI/CD maturity score (0-100)'
+  community-score:
+    description: 'Community/contributor friendliness score (0-100)'
+  dependencies-score:
+    description: 'Dependency health score (0-100)'
+  security-score:
+    description: 'Security posture score (0-100)'
+  testing-score:
+    description: 'Testing maturity score (0-100)'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
